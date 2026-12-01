@@ -1,12 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import type { StoreMedia } from "@/lib/types";
 import Reveal from "@/components/ui/Reveal";
 
 export default function StoreGallery({ media }: { media: StoreMedia[] }) {
   const [open, setOpen] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
 
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback(
@@ -62,10 +65,24 @@ export default function StoreGallery({ media }: { media: StoreMedia[] }) {
         ))}
       </div>
 
-      {current && (
-        <div className="animate-fade-in fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4" onClick={close}>
-          <button onClick={close} className="absolute right-4 top-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20" aria-label="Close">
-            <X className="h-5 w-5" />
+      {current && mounted && createPortal(
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Store photo"
+          className="animate-fade-in fixed inset-0 z-[200] flex items-center justify-center bg-black/90 p-4"
+          onClick={close}
+        >
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              close();
+            }}
+            className="absolute right-4 top-4 z-10 rounded-full bg-white/15 p-3 text-white hover:bg-white/25 sm:right-6 sm:top-6"
+            aria-label="Close"
+          >
+            <X className="h-6 w-6" />
           </button>
           {media.length > 1 && (
             <>
@@ -99,7 +116,8 @@ export default function StoreGallery({ media }: { media: StoreMedia[] }) {
             )}
             {current.caption && <figcaption className="mt-3 text-center text-sm text-white/80">{current.caption}</figcaption>}
           </figure>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

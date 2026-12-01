@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Ruler, X } from "lucide-react";
 
 /** Size chart text format: first line with "|" is the header, following "|" lines are rows, other lines are notes. */
@@ -32,8 +33,8 @@ export default function SizeChart({ chart, title }: { chart: string; title: stri
       <button type="button" onClick={() => setOpen(true)} className="inline-flex items-center gap-1.5 text-xs font-semibold text-brass underline-offset-4 hover:underline">
         <Ruler className="h-3.5 w-3.5" /> Size guide
       </button>
-      {open && (
-        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-6" onClick={() => setOpen(false)}>
+      {open && createPortal(
+        <div className="fixed inset-0 z-[200] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-6" onClick={() => setOpen(false)}>
           <div
             role="dialog"
             aria-modal="true"
@@ -79,7 +80,8 @@ export default function SizeChart({ chart, title }: { chart: string; title: stri
               Between sizes? Message us on WhatsApp and we&apos;ll help you choose.
             </p>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

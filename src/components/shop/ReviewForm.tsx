@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Camera, Check, Loader2, Star, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { compressImage } from "@/lib/image-upload";
@@ -64,8 +65,18 @@ export default function ReviewForm({
     }
   }
 
-  return (
-    <div className="fixed inset-0 z-[80] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-6" onClick={onDone}>
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+  if (!mounted) return null;
+
+  return createPortal(
+    <div className="fixed inset-0 z-[200] flex items-end justify-center bg-black/50 backdrop-blur-sm sm:items-center sm:p-6" onClick={onDone}>
       <form
         onSubmit={submit}
         onClick={(e) => e.stopPropagation()}
@@ -156,6 +167,7 @@ export default function ReviewForm({
           </>
         )}
       </form>
-    </div>
+    </div>,
+    document.body
   );
 }
