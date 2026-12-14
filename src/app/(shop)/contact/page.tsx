@@ -7,7 +7,11 @@ import { WhatsAppIcon } from "@/components/shop/WhatsAppButton";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 
-export const metadata: Metadata = { title: "Contact Us" };
+export const metadata: Metadata = {
+  title: "Contact Us – Visit or Message Quality Wear",
+  description: "Call, WhatsApp or visit Quality Wear at Islamabad Chowk, opposite Sialkot Sweets, Circular Road, Sialkot. Open daily 11am–11pm.",
+  alternates: { canonical: "/contact" },
+};
 
 export default async function ContactPage() {
   const s = await getSettings();

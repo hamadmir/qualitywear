@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import { LogoMark } from "@/components/Logo";
 
 const LINKS = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard, exact: true },
@@ -89,7 +90,7 @@ export default function AdminNav({ email }: { email: string }) {
     <>
       <div className="flex items-center justify-between bg-ink px-4 py-3 text-white print:hidden lg:hidden">
         <span className="font-display font-bold tracking-[0.18em]">
-          QW <span className="text-brass">ADMIN</span>
+          <span className="inline-flex items-center gap-2"><LogoMark className="h-7 w-7" /> <span>QW <span className="text-brass">ADMIN</span></span></span>
         </span>
         <button onClick={() => setOpen(true)} aria-label="Menu">
           <Menu className="h-5 w-5" />
@@ -108,7 +109,7 @@ export default function AdminNav({ email }: { email: string }) {
       )}
       <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col overflow-y-auto bg-ink p-4 print:hidden lg:flex">
         <p className="mb-8 px-3 pt-2 font-display text-lg font-bold tracking-[0.18em] text-white">
-          QW <span className="text-brass">ADMIN</span>
+          <span className="inline-flex items-center gap-2"><LogoMark className="h-7 w-7" /> <span>QW <span className="text-brass">ADMIN</span></span></span>
         </p>
         {nav}
       </aside>

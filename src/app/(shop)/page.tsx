@@ -123,7 +123,7 @@ export default async function HomePage() {
     name: settings.shop_name || "Quality Wear",
     url: SITE_URL,
     logo: `${SITE_URL}/icon-512.png`,
-    image: settings.hero_image_url || `${SITE_URL}/icon-512.png`,
+    image: settings.hero_image_url || `${SITE_URL}/og-image.png`,
     description: "Menswear store in Sialkot selling shirts, jeans, polos, t-shirts, jackets, hoodies, sweaters and trousers, with delivery across Pakistan.",
     telephone: settings.phone || undefined,
     email: settings.email || undefined,
@@ -139,7 +139,34 @@ export default async function HomePage() {
 
   return (
     <div className="px-3 sm:px-5">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(storeJsonLd).replace(/</g, "\\u003c") }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            storeJsonLd,
+            {
+              "@context": "https://schema.org",
+              "@type": "Organization",
+              name: "Quality Wear",
+              url: SITE_URL,
+              logo: `${SITE_URL}/icon-512.png`,
+              image: `${SITE_URL}/og-image.png`,
+              sameAs: storeJsonLd.sameAs,
+            },
+            {
+              "@context": "https://schema.org",
+              "@type": "WebSite",
+              name: "Quality Wear",
+              url: SITE_URL,
+              potentialAction: {
+                "@type": "SearchAction",
+                target: { "@type": "EntryPoint", urlTemplate: `${SITE_URL}/shop?q={search_term_string}` },
+                "query-input": "required name=search_term_string",
+              },
+            },
+          ]).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* ---------- HERO ---------- */}
       <section className="relative mx-auto -mt-[76px] max-w-7xl overflow-hidden rounded-[28px] bg-ink text-white">
         {heroImage && <img src={heroImage} alt="" className="animate-slow-zoom absolute inset-0 h-full w-full object-cover opacity-50" />}

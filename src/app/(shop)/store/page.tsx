@@ -11,7 +11,11 @@ import Eyebrow from "@/components/ui/Eyebrow";
 import StoreGallery from "@/components/shop/StoreGallery";
 import { WhatsAppIcon } from "@/components/shop/WhatsAppButton";
 
-export const metadata: Metadata = { title: "Our Store" };
+export const metadata: Metadata = {
+  title: "Our Store in Sialkot – Photos & Directions",
+  description: "See inside the Quality Wear menswear store at Islamabad Chowk, Circular Road, Sialkot. Photos, videos, timings and directions.",
+  alternates: { canonical: "/store" },
+};
 
 export default async function StorePage() {
   const supabase = await createClient();

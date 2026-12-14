@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LogoMark, LogoWordmark } from "@/components/Logo";
 import { useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { ArrowUpRight, Menu, Phone, Search, ShoppingBag, X } from "lucide-react";
@@ -43,12 +44,12 @@ export default function Header({ categories }: { categories: Category[] }) {
         </button>
 
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-sm font-extrabold tracking-tight text-amber">
-            QW
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B0B0B]">
+            <LogoMark className="h-8 w-8" />
           </span>
-          <span className="leading-tight">
-            <span className="block text-[15px] font-bold tracking-tight">Quality Wear</span>
-            <span className="hidden text-[11px] text-neutral-500 sm:block">Men&apos;s clothing{city ? ` · ${city}` : " · Pakistan"}</span>
+          <span className="flex flex-col gap-1 leading-tight">
+            <LogoWordmark className="h-[13px] w-auto text-ink" />
+            <span className="hidden text-[10px] uppercase tracking-[0.2em] text-neutral-500 sm:block">Menswear{city ? ` · ${city}` : " · Pakistan"}</span>
           </span>
         </Link>
 

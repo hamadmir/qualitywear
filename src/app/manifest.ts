@@ -4,12 +4,14 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Quality Wear",
     short_name: "Quality Wear",
-    description: "Premium menswear. Nationwide delivery across Pakistan.",
+    description: "Quality Wear: premium menswear from Sialkot. Nationwide delivery across Pakistan.",
+    id: "/",
+    lang: "en",
     start_url: "/",
     scope: "/",
     display: "standalone",
-    background_color: "#f6f4ef",
-    theme_color: "#111111",
+    background_color: "#0B0B0B",
+    theme_color: "#0B0B0B",
     orientation: "portrait",
     categories: ["shopping", "lifestyle"],
     icons: [

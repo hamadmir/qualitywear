@@ -9,9 +9,28 @@ import ProductCard from "@/components/shop/ProductCard";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 
-export const metadata: Metadata = { title: "Shop" };
-
 type SearchParams = Promise<{ category?: string; q?: string; sort?: string; size?: string; sale?: string }>;
+
+export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
+  const { category, q, sort, size, sale } = await searchParams;
+  const cat = category ? (await getCategories()).find((c) => c.slug === category) : undefined;
+  const filtered = Boolean(q || sort || size || sale);
+  if (cat) {
+    return {
+      title: `Men's ${cat.name} in Pakistan – Shop Online`,
+      description: `Shop men's ${cat.name.toLowerCase()} at Quality Wear, Sialkot. Premium fabrics, honest prices, size exchange and delivery across Pakistan.`,
+      alternates: { canonical: `/shop?category=${cat.slug}` },
+      ...(filtered ? { robots: { index: false, follow: true } } : {}),
+    };
+  }
+  return {
+    title: "Shop Men's Clothing Online in Pakistan",
+    description:
+      "Shop men's shirts, jeans, polos, t-shirts, jackets, hoodies, sweaters and trousers at Quality Wear, Sialkot. Delivery across Pakistan.",
+    alternates: { canonical: "/shop" },
+    ...(filtered ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 
 const SORTS = [
   { value: "new", label: "Newest" },

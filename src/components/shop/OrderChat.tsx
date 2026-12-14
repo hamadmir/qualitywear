@@ -10,6 +10,7 @@ import { saveOrder } from "@/lib/my-orders";
 import type { OrderStatus } from "@/lib/types";
 import { WhatsAppIcon } from "./WhatsAppButton";
 import ReviewForm from "./ReviewForm";
+import { LogoMark } from "@/components/Logo";
 import Stars from "./Stars";
 import { getPushSubscription, pushSupported } from "@/lib/push";
 import { trackPurchase } from "@/lib/analytics";
@@ -270,7 +271,7 @@ export default function OrderChat({
         {/* Chat */}
         <section className="flex h-[calc(100dvh-140px)] min-h-[520px] flex-col overflow-hidden rounded-[24px] border border-black/5 bg-white lg:h-[calc(100dvh-120px)]">
           <header className="flex items-center gap-3 border-b border-black/5 px-5 py-4">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-ink text-sm font-extrabold text-amber">QW</span>
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B0B0B]"><LogoMark className="h-8 w-8" /></span>
             <div className="min-w-0 flex-1">
               <p className="font-semibold">Quality Wear</p>
               <p className="flex items-center gap-1.5 text-xs text-neutral-500">

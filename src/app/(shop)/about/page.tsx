@@ -8,7 +8,11 @@ import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import Eyebrow from "@/components/ui/Eyebrow";
 
-export const metadata: Metadata = { title: "About Us" };
+export const metadata: Metadata = {
+  title: "About Us – Menswear from Sialkot",
+  description: "Quality Wear is a men's clothing store on Circular Road, Sialkot, selling premium shirts, jeans, polos and winter wear with delivery across Pakistan.",
+  alternates: { canonical: "/about" },
+};
 
 const DEFAULT_ABOUT = `Quality Wear is a menswear store built on a simple idea: clothes should feel good, look sharp and last for years, without costing a fortune.
 
