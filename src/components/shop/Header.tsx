@@ -34,7 +34,6 @@ export default function Header({ categories }: { categories: Category[] }) {
   }
 
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-  const city = settings.address?.split(",").pop()?.trim();
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
@@ -48,8 +47,8 @@ export default function Header({ categories }: { categories: Category[] }) {
             <LogoMark className="h-8 w-8" />
           </span>
           <span className="flex flex-col gap-1 leading-tight">
-            <LogoWordmark className="h-[13px] w-auto text-ink" />
-            <span className="hidden text-[10px] uppercase tracking-[0.2em] text-neutral-500 sm:block">Menswear{city ? ` · ${city}` : " · Pakistan"}</span>
+            <LogoWordmark className="h-[15px] w-auto self-start text-ink" />
+            <span className="hidden text-[10px] uppercase tracking-[0.28em] text-neutral-500 sm:block">Menswear · Sialkot</span>
           </span>
         </Link>
 
