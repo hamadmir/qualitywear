@@ -43,11 +43,11 @@ export default function Header({ categories }: { categories: Category[] }) {
         </button>
 
         <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B0B0B]">
-            <LogoMark className="h-8 w-8" />
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0A0A0A]">
+            <LogoMark className="w-8" />
           </span>
           <span className="flex flex-col gap-1 leading-tight">
-            <LogoWordmark className="h-[15px] w-auto self-start text-ink" />
+            <LogoWordmark className="h-[17px] w-auto self-start text-ink" />
             <span className="hidden text-[10px] uppercase tracking-[0.28em] text-neutral-500 sm:block">Menswear · Sialkot</span>
           </span>
         </Link>

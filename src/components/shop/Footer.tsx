@@ -18,8 +18,8 @@ export default function Footer({ categories, settings }: { categories: Category[
         <div className="grid gap-10 px-6 py-14 sm:px-10 lg:grid-cols-[1.3fr_1fr_1fr_1.3fr]">
           <div>
             <Link href="/" className="flex items-center gap-2.5">
-              <LogoMark className="h-12 w-12" title="Quality Wear" />
-              <LogoWordmark className="h-4 w-auto text-[#F4EFE6]" />
+              <LogoMark className="w-14" title="Quality Wear" />
+              <LogoWordmark className="h-[18px] w-auto text-[#F5F1E8]" />
             </Link>
             <p className="mt-4 max-w-xs text-sm leading-relaxed">
               Premium menswear built to last: shirts, jeans, polos and jackets. Delivered across Pakistan.

@@ -78,7 +78,7 @@ export default function AdminLoginPage() {
       <div className="absolute left-1/2 top-1/3 h-80 w-80 -translate-x-1/2 rounded-full bg-amber/15 blur-3xl" />
       <form onSubmit={onSubmit} className="animate-fade-up relative w-full max-w-sm rounded-[28px] bg-white p-8 shadow-2xl">
         <div className="flex items-center justify-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0B0B0B]"><LogoMark className="h-8 w-8" /></span>
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0A0A0A]"><LogoMark className="w-8" /></span>
           <LogoWordmark className="h-4 w-auto text-ink" />
         </div>
         <p className="mt-2 text-center text-sm text-neutral-500">
