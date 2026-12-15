@@ -99,7 +99,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
                 href={`/blog/${lead.slug}`}
                 className="group grid overflow-hidden rounded-[28px] border border-black/5 bg-white p-2.5 lg:grid-cols-2"
               >
-                <div className="aspect-[16/11] overflow-hidden rounded-[22px] lg:aspect-auto lg:min-h-[380px]">
+                <div className="aspect-[16/9] self-center overflow-hidden rounded-[22px]">
                   {lead.cover_url ? (
                     <img src={lead.cover_url} alt={lead.cover_alt || lead.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                   ) : (
