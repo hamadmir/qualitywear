@@ -8,6 +8,8 @@ import { effectivePrice } from "@/lib/format";
 import ProductCard from "@/components/shop/ProductCard";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
+import RichText, { extractFaq } from "@/components/shop/RichText";
+import { absoluteUrl } from "@/lib/site";
 
 type SearchParams = Promise<{ category?: string; q?: string; sort?: string; size?: string; sale?: string }>;
 
@@ -17,8 +19,10 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   const filtered = Boolean(q || sort || size || sale);
   if (cat) {
     return {
-      title: `Men's ${cat.name} in Pakistan – Shop Online`,
-      description: `Shop men's ${cat.name.toLowerCase()} at Quality Wear, Sialkot. Premium fabrics, honest prices, size exchange and delivery across Pakistan.`,
+      title: cat.seo_title || `Men's ${cat.name} in Pakistan – Shop Online`,
+      description:
+        cat.seo_description ||
+        `Shop men's ${cat.name.toLowerCase()} at Quality Wear, Sialkot. Premium fabrics, honest prices, size exchange and delivery across Pakistan.`,
       alternates: { canonical: `/shop?category=${cat.slug}` },
       ...(filtered ? { robots: { index: false, follow: true } } : {}),
     };
@@ -86,13 +90,56 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
       active ? "bg-ink text-white" : "text-neutral-600 hover:bg-ivory hover:text-ink"
     }`;
 
+  const seoContent = !q && activeCategory?.seo_content ? activeCategory.seo_content : null;
+  const faq = seoContent ? extractFaq(seoContent) : [];
+  const listUrl = activeCategory ? absoluteUrl(`/shop?category=${activeCategory.slug}`) : absoluteUrl("/shop");
+  const jsonLd: Record<string, unknown>[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: activeCategory ? `Men's ${activeCategory.name}` : "Men's clothing",
+      url: listUrl,
+      description: activeCategory?.seo_description || undefined,
+      mainEntity: {
+        "@type": "ItemList",
+        numberOfItems: products.length,
+        itemListElement: products.slice(0, 30).map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: absoluteUrl(`/product/${p.slug}`),
+          name: p.name,
+        })),
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Shop", item: absoluteUrl("/shop") },
+        ...(activeCategory ? [{ "@type": "ListItem", position: 3, name: activeCategory.name, item: listUrl }] : []),
+      ],
+    },
+  ];
+  if (faq.length) {
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    });
+  }
+
   return (
     <div className="px-3 sm:px-5">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero
         eyebrow="Shop"
         title={title}
         accent={accent}
-        subtitle="Premium shirts, jeans, polos and jackets. Delivered across Pakistan, with easy exchanges."
+        subtitle={
+          (!q && activeCategory?.seo_intro) ||
+          "Premium shirts, jeans, polos and jackets. Delivered across Pakistan, with easy exchanges."
+        }
         image={activeCategory?.image_url}
       />
 
@@ -170,6 +217,12 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
               </Reveal>
             ))}
           </div>
+        )}
+
+        {seoContent && (
+          <section className="mx-auto mt-16 max-w-3xl rounded-[28px] bg-white p-6 sm:p-10">
+            <RichText text={seoContent} />
+          </section>
         )}
       </div>
     </div>

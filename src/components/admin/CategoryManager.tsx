@@ -15,11 +15,15 @@ type Draft = {
   is_active: boolean;
   image_url: string | null;
   size_chart: string;
+  seo_title: string;
+  seo_description: string;
+  seo_intro: string;
+  seo_content: string;
   file?: File;
   preview?: string;
 };
 
-const EMPTY: Draft = { name: "", sort_order: "0", is_active: true, image_url: null, size_chart: "" };
+const EMPTY: Draft = { name: "", sort_order: "0", is_active: true, image_url: null, size_chart: "", seo_title: "", seo_description: "", seo_intro: "", seo_content: "" };
 
 function storagePathFromUrl(url: string | null) {
   if (!url) return null;
@@ -64,6 +68,10 @@ export default function CategoryManager({
         is_active: draft.is_active,
         image_url,
         size_chart: draft.size_chart.trim() || null,
+        seo_title: draft.seo_title.trim() || null,
+        seo_description: draft.seo_description.trim() || null,
+        seo_intro: draft.seo_intro.trim() || null,
+        seo_content: draft.seo_content.trim() || null,
       };
       const { error } = draft.id
         ? await supabase.from("categories").update(payload).eq("id", draft.id)
@@ -121,7 +129,7 @@ export default function CategoryManager({
                 <button
                   onClick={() => {
                     setError("");
-                    setDraft({ id: c.id, name: c.name, sort_order: String(c.sort_order), is_active: c.is_active, image_url: c.image_url, size_chart: c.size_chart ?? "" });
+                    setDraft({ id: c.id, name: c.name, sort_order: String(c.sort_order), is_active: c.is_active, image_url: c.image_url, size_chart: c.size_chart ?? "", seo_title: c.seo_title ?? "", seo_description: c.seo_description ?? "", seo_intro: c.seo_intro ?? "", seo_content: c.seo_content ?? "" });
                   }}
                   className="p-2 text-neutral-500 hover:text-ink"
                   aria-label="Edit"
@@ -184,6 +192,28 @@ export default function CategoryManager({
                 One row per line, columns separated by &quot;|&quot;. The first line is the header. Lines without &quot;|&quot; show as notes. Shown as &quot;Size guide&quot; on every product in this category.
               </p>
             </div>
+            <details className="rounded-xl border border-neutral-200 p-3">
+              <summary className="cursor-pointer text-sm font-semibold">SEO (Google)</summary>
+              <div className="mt-3 space-y-3">
+                <div>
+                  <label className="label" htmlFor="cseot">Google title <span className="font-normal text-neutral-400">({draft.seo_title.length}/60)</span></label>
+                  <input id="cseot" className="input" maxLength={120} value={draft.seo_title} onChange={(e) => setDraft({ ...draft, seo_title: e.target.value })} />
+                </div>
+                <div>
+                  <label className="label" htmlFor="cseod">Google description <span className="font-normal text-neutral-400">({draft.seo_description.length}/160)</span></label>
+                  <textarea id="cseod" rows={2} className="input" maxLength={320} value={draft.seo_description} onChange={(e) => setDraft({ ...draft, seo_description: e.target.value })} />
+                </div>
+                <div>
+                  <label className="label" htmlFor="cseoi">Intro line (top of the page)</label>
+                  <textarea id="cseoi" rows={2} className="input" maxLength={400} value={draft.seo_intro} onChange={(e) => setDraft({ ...draft, seo_intro: e.target.value })} />
+                </div>
+                <div>
+                  <label className="label" htmlFor="cseoc">Text below the products</label>
+                  <textarea id="cseoc" rows={8} className="input font-mono text-xs" maxLength={8000} value={draft.seo_content} onChange={(e) => setDraft({ ...draft, seo_content: e.target.value })} />
+                  <p className="mt-1 text-xs text-neutral-500">Same formatting as Journal articles: &quot;## &quot; headings, &quot;- &quot; bullets, [links](/blog/...), and a &quot;## Frequently asked questions&quot; section.</p>
+                </div>
+              </div>
+            </details>
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" checked={draft.is_active} onChange={(e) => setDraft({ ...draft, is_active: e.target.checked })} />
               Show on website
