@@ -24,7 +24,7 @@ const VALUES = [
   { icon: Shirt, title: "Premium fabrics", text: "Every piece is checked for fabric and stitching." },
   { icon: Banknote, title: "Simple payment", text: "Bank transfer, JazzCash or Easypaisa, confirmed in your order chat." },
   { icon: Truck, title: "Nationwide shipping", text: "To every city, usually in 3–5 days." },
-  { icon: BadgeCheck, title: "Easy exchanges", text: "Wrong size? We'll help you swap it." },
+  { icon: BadgeCheck, title: "Easy exchanges", text: "Wrong size? Exchange it within 7 days of delivery." },
 ];
 
 export default async function AboutPage() {

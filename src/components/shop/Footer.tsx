@@ -59,6 +59,7 @@ export default function Footer({ categories, settings }: { categories: Category[
               <li><Link href="/blog" className="hover:text-white">Journal</Link></li>
               <li><Link href="/contact" className="hover:text-white">Contact</Link></li>
               <li><Link href="/track" className="hover:text-white">Track Order</Link></li>
+              <li><Link href="/returns" className="hover:text-white">Exchange &amp; Returns</Link></li>
             </ul>
           </div>
           <div>

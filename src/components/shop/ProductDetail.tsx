@@ -332,7 +332,7 @@ export default function ProductDetail({
               <Plus className="h-4 w-4 transition group-open:rotate-45" />
             </summary>
             <p className="mt-3 text-sm leading-relaxed text-neutral-600">
-              If the size isn&apos;t right, contact us on WhatsApp or through our Contact page and we will help you exchange it.
+              Exchange any unworn item within 7 days of delivery. Message us on WhatsApp or through our Contact page. Return shipping is paid by the customer. <a href="/returns" className="underline">Full policy</a>.
             </p>
           </details>
         </div>

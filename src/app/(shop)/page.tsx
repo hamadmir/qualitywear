@@ -28,7 +28,7 @@ How long does delivery take?
 Usually 3 to 5 working days, to every city in Pakistan.
 
 What if the size doesn't fit?
-Message us on WhatsApp or through the Contact page and we will help you exchange it.
+You can exchange any unworn item within 7 days of delivery. Message us on WhatsApp or through the Contact page. Return shipping is paid by the customer. See our [Exchange & Returns Policy](/returns).
 
 How can I track my order?
 You get an order number when you place your order. Enter it with your phone number on the Track Order page to see the latest status.`;
@@ -307,7 +307,7 @@ export default async function HomePage() {
               { icon: Shirt, title: "Premium fabrics", text: "Every piece is checked for fabric and stitching before it reaches our shelves." },
               { icon: Banknote, title: "Order chat", text: "Talk to us directly about your order. Pay by bank, JazzCash or Easypaisa." },
               { icon: Truck, title: "Doorstep delivery", text: "We ship to every city in Pakistan, usually within 3 to 5 days." },
-              { icon: RefreshCcw, title: "Easy exchanges", text: "Wrong size? Get in touch and we will help you swap it." },
+              { icon: RefreshCcw, title: "Easy exchanges", text: "Wrong size? Exchange it within 7 days of delivery." },
             ].map((f, i) => (
               <div key={f.title} className="rounded-[20px] border border-black/5 bg-ivory p-6">
                 <div className="flex items-center justify-between">

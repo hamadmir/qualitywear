@@ -149,7 +149,7 @@ export default async function InvoicePage({
         )}
 
         <div className="mt-10 border-t border-neutral-200 pt-4 text-center text-xs text-neutral-500">
-          Thank you for shopping with Quality Wear! For size exchanges, message us on WhatsApp with your order number.
+          Thank you for shopping with Quality Wear! Exchanges within 7 days of delivery on unworn items (return shipping paid by customer). Message us on WhatsApp with your order number. Policy: qualitywear.org/returns
           {s?.instagram_url && <span> · Follow us on Instagram</span>}
         </div>
       </div>
