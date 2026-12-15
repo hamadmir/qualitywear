@@ -220,7 +220,7 @@ export default function SettingsForm({
           id="pay"
           rows={6}
           className="input font-mono text-[13px]"
-          placeholder={"Bank: Meezan Bank\nAccount title: Quality Wear\nAccount no: 0000 0000 0000\nIBAN: PK00 MEZN 0000 0000 0000 0000\n\nJazzCash / Easypaisa: 0331 6332925 (Quality Wear)"}
+          placeholder={"Bank: Meezan Bank\nAccount title: Quality Wear\nAccount no: 0000 0000 0000\nIBAN: PK00 MEZN 0000 0000 0000 0000\n\nJazzCash / Easypaisa: 0334 9408902 (Quality Wear)"}
           value={payment}
           onChange={(e) => {
             setSaved(false);
