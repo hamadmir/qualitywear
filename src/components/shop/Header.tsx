@@ -37,17 +37,17 @@ export default function Header({ categories }: { categories: Category[] }) {
 
   return (
     <header className="sticky top-0 z-40 px-3 pt-3 sm:px-5">
-      <div className="mx-auto flex h-16 max-w-7xl items-center gap-3 rounded-full border border-black/5 bg-white/85 pl-3 pr-2 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md">
-        <button className="rounded-full p-2 hover:bg-black/5 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
+      <div className="mx-auto flex h-16 max-w-7xl items-center gap-1.5 rounded-full sm:gap-3 border border-black/5 bg-white/85 pl-2 pr-1.5 sm:pl-3 sm:pr-2 shadow-[0_8px_30px_rgba(0,0,0,0.06)] backdrop-blur-md">
+        <button className="shrink-0 rounded-full p-1.5 hover:bg-black/5 sm:p-2 lg:hidden" onClick={() => setOpen(true)} aria-label="Open menu">
           <Menu className="h-5 w-5" />
         </button>
 
-        <Link href="/" className="flex items-center gap-2.5">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#0A0A0A]">
-            <LogoMark className="w-8" />
+        <Link href="/" className="flex min-w-0 shrink items-center gap-2 sm:gap-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#0A0A0A] sm:h-10 sm:w-10">
+            <LogoMark className="w-7 sm:w-8" />
           </span>
-          <span className="flex flex-col gap-1 leading-tight">
-            <LogoWordmark className="h-[17px] w-auto self-start text-ink" />
+          <span className="flex min-w-0 flex-col gap-1 leading-tight">
+            <LogoWordmark className="h-[11px] w-auto max-w-full self-start text-ink min-[400px]:h-[13px] sm:h-[17px]" />
             <span className="hidden text-[10px] uppercase tracking-[0.28em] text-neutral-500 sm:block">Menswear · Sialkot</span>
           </span>
         </Link>
@@ -66,11 +66,11 @@ export default function Header({ categories }: { categories: Category[] }) {
           ))}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1 lg:ml-0">
-          <button onClick={() => setSearchOpen((v) => !v)} className="rounded-full p-2.5 hover:bg-black/5" aria-label="Search">
+        <div className="ml-auto flex shrink-0 items-center gap-0 sm:gap-1 lg:ml-0">
+          <button onClick={() => setSearchOpen((v) => !v)} className="rounded-full p-2 hover:bg-black/5 sm:p-2.5" aria-label="Search">
             <Search className="h-5 w-5" />
           </button>
-          <Link href="/cart" className="relative rounded-full p-2.5 hover:bg-black/5" aria-label="Cart">
+          <Link href="/cart" className="relative rounded-full p-2 hover:bg-black/5 sm:p-2.5" aria-label="Cart">
             <ShoppingBag className="h-5 w-5" />
             {ready && count > 0 && (
               <span className="absolute right-0.5 top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber px-1 text-[11px] font-bold text-ink">
