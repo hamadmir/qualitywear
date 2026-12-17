@@ -108,7 +108,7 @@ export default function ProductDetail({
                   i === active ? "border-ink" : "border-transparent opacity-60 hover:opacity-100"
                 }`}
               >
-                <img src={img.image_url} alt="" className="h-full w-full object-cover" />
+                <img src={img.image_url} alt={`${product.name} – photo ${i + 1}`} className="h-full w-full object-cover" />
               </button>
             ))}
           </div>

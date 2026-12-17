@@ -28,7 +28,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     };
   }
   return {
-    title: "Shop Men's Clothing Online in Pakistan",
+    title: "Shop Men's Clothing in Sialkot & Online in Pakistan",
     description:
       "Shop men's shirts, jeans, polos, t-shirts, jackets, hoodies, sweaters and trousers at Quality Wear, Sialkot. Delivery across Pakistan.",
     alternates: { canonical: "/shop" },

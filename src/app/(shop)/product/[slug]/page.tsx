@@ -92,9 +92,19 @@ export default async function ProductPage({ params }: { params: Params }) {
         itemCondition: "https://schema.org/NewCondition",
         availability: totalStock(product) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
         seller: { "@type": "Organization", name: "Quality Wear" },
+        hasMerchantReturnPolicy: {
+          "@type": "MerchantReturnPolicy",
+          applicableCountry: "PK",
+          returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+          merchantReturnDays: 7,
+          returnMethod: "https://schema.org/ReturnByMail",
+          returnFees: "https://schema.org/ReturnShippingFees",
+          refundType: "https://schema.org/ExchangeRefund",
+          merchantReturnLink: absoluteUrl("/returns"),
+        },
         shippingDetails: {
           "@type": "OfferShippingDetails",
-          shippingRate: { "@type": "MonetaryAmount", value: Number(settings.delivery_charge ?? 0).toFixed(0), currency: "PKR" },
+          shippingRate: { "@type": "MonetaryAmount", value: (settings.free_delivery_above && price >= Number(settings.free_delivery_above) ? 0 : Number(settings.delivery_charge ?? 0)).toFixed(0), currency: "PKR" },
           shippingDestination: { "@type": "DefinedRegion", addressCountry: "PK" },
           deliveryTime: {
             "@type": "ShippingDeliveryTime",
