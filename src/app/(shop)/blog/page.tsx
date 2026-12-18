@@ -7,6 +7,7 @@ import type { BlogPost } from "@/lib/types";
 import BlogCard, { BlogCover, blogDate, readingTime } from "@/components/shop/BlogCard";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
+import { imgSrcSet, imgUrl } from "@/lib/img";
 
 type SearchParams = Promise<{ tag?: string }>;
 
@@ -108,7 +109,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
               >
                 <div className="aspect-[16/9] self-center overflow-hidden rounded-[22px]">
                   {lead.cover_url ? (
-                    <img src={lead.cover_url} alt={lead.cover_alt || lead.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                    <img src={imgUrl(lead.cover_url, 1200)} srcSet={imgSrcSet(lead.cover_url, 1200, 640)} sizes="(min-width:1024px) 60vw, 100vw" alt={lead.cover_alt || lead.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
                   ) : (
                     <div className="h-full transition duration-700 group-hover:scale-105">
                       <BlogCover post={lead} large />

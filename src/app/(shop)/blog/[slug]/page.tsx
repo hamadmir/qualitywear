@@ -8,6 +8,7 @@ import RichText, { extractFaq, extractHeadings, plainText } from "@/components/s
 import { absoluteUrl, tagSlug } from "@/lib/site";
 import BlogCard, { BlogCover, blogDate, readingTime } from "@/components/shop/BlogCard";
 import Reveal from "@/components/ui/Reveal";
+import { imgSrcSet, imgUrl } from "@/lib/img";
 
 type Params = Promise<{ slug: string }>;
 
@@ -120,7 +121,7 @@ export default async function BlogPostPage({ params }: { params: Params }) {
 
         <div className="animate-fade-up delay-200 mx-auto mt-10 aspect-[21/9] max-w-5xl overflow-hidden rounded-[28px]">
           {post.cover_url ? (
-            <img src={post.cover_url} alt={post.cover_alt || post.title} className="h-full w-full object-cover" />
+            <img src={imgUrl(post.cover_url, 1200)} srcSet={imgSrcSet(post.cover_url, 1920, 640)} sizes="(min-width:1024px) 1000px, 100vw" alt={post.cover_alt || post.title} className="h-full w-full object-cover" />
           ) : (
             <BlogCover post={post} large />
           )}

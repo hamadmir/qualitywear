@@ -1,6 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    formats: ["image/webp"],
+    minimumCacheTTL: 2678400, // 31 days; uploaded files never change (new uploads get new names)
+    remotePatterns: [{ protocol: "https", hostname: "jgehgvehlgpwtkkstuea.supabase.co", pathname: "/storage/v1/object/public/**" }],
+  },
   // Old product URLs, kept working after products were renamed for SEO.
   async redirects() {
     return [

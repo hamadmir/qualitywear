@@ -11,9 +11,47 @@ import { absoluteUrl } from "@/lib/site";
 import ProductReviews from "@/components/shop/ProductReviews";
 import ProductDetail from "@/components/shop/ProductDetail";
 import ProductCard from "@/components/shop/ProductCard";
+import BlogCard from "@/components/shop/BlogCard";
+import type { BlogPost } from "@/lib/types";
 import Reveal from "@/components/ui/Reveal";
 
 type Params = Promise<{ slug: string }>;
+
+// Words that link a product category to style guides in the Journal.
+const GUIDE_WORDS: Record<string, string[]> = {
+  jeans: ["jeans", "denim"],
+  shirts: ["shirt"],
+  polo: ["polo"],
+  jackets: ["jacket", "winter"],
+  "t-shirts": ["t-shirt", "tee"],
+  sweatshirts: ["sweatshirt", "hoodie", "winter"],
+  hoodies: ["hoodie", "sweatshirt", "winter"],
+  sweaters: ["sweater", "knit", "winter"],
+  trousers: ["trouser", "chino", "pant"],
+  tracksuit: ["tracksuit", "co-ord", "winter"],
+  muffler: ["muffler", "winter", "layer"],
+};
+
+async function getGuides(categorySlug: string | undefined, productName: string) {
+  const words = [...(GUIDE_WORDS[categorySlug ?? ""] ?? []), ...productName.toLowerCase().split(/\W+/).filter((w) => w.length > 4)];
+  if (!words.length) return [];
+  const supabase = await createClient();
+  const { data } = await supabase
+    .from("blog_posts")
+    .select("id, slug, title, excerpt, cover_url, cover_alt, tags, published_at, created_at, content")
+    .eq("is_published", true);
+  const scored = ((data ?? []) as BlogPost[])
+    .map((p) => {
+      const title = p.title.toLowerCase();
+      const tags = (p.tags ?? []).join(" ").toLowerCase();
+      const score = words.reduce((n, w, i) => n + (title.includes(w) ? (i < 2 ? 6 : 3) : 0) + (tags.includes(w) ? 2 : 0), 0);
+      return { p, score };
+    })
+    .filter((x) => x.score > 0)
+    .sort((a, b) => b.score - a.score);
+  return scored.slice(0, 2).map((x) => x.p);
+}
+
 
 async function getProduct(slug: string) {
   const supabase = await createClient();
@@ -150,6 +188,7 @@ export default async function ProductPage({ params }: { params: Params }) {
       .limit(4);
     related = (data as Product[]) ?? [];
   }
+  const guides = await getGuides(product.categories?.slug, product.name);
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-5">
@@ -170,6 +209,26 @@ export default async function ProductPage({ params }: { params: Params }) {
       <ProductDetail product={product} whatsappNumber={settings.whatsapp_number} rating={{ avg: summary.avg, count: summary.count }} />
 
       <ProductReviews reviews={reviews} />
+
+      {guides.length > 0 && (
+        <section className="mt-20">
+          <Reveal>
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-500">
+              <span className="h-1.5 w-1.5 rounded-full bg-amber" /> From the Journal
+            </p>
+            <h2 className="mt-3 font-display text-3xl font-bold sm:text-4xl">
+              Style &amp; size <span className="font-accent text-neutral-400">guides.</span>
+            </h2>
+          </Reveal>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2">
+            {guides.map((g, i) => (
+              <Reveal key={g.id} delay={i * 90}>
+                <BlogCard post={g} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {related.length > 0 && (
         <section className="mt-24">

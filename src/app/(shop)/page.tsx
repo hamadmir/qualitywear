@@ -20,6 +20,7 @@ import ProductCard from "@/components/shop/ProductCard";
 import BlogCard from "@/components/shop/BlogCard";
 import Reveal from "@/components/ui/Reveal";
 import Eyebrow from "@/components/ui/Eyebrow";
+import { imgSrcSet, imgUrl } from "@/lib/img";
 
 const DEFAULT_FAQ = `How do I pay?
 By bank transfer, JazzCash or Easypaisa. After you place your order, your order chat opens and we share payment details there. Send us the payment screenshot and we ship.
@@ -169,7 +170,7 @@ export default async function HomePage() {
       />
       {/* ---------- HERO ---------- */}
       <section className="relative mx-auto -mt-[76px] max-w-7xl overflow-hidden rounded-[28px] bg-ink text-white">
-        {heroImage && <img src={heroImage} alt="" className="animate-slow-zoom absolute inset-0 h-full w-full object-cover opacity-50" />}
+        {heroImage && <img src={imgUrl(heroImage, 1920)} srcSet={imgSrcSet(heroImage, 1920, 640)} sizes="100vw" alt="" className="animate-slow-zoom absolute inset-0 h-full w-full object-cover opacity-50" />}
         <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10" />
         {!heroImage && (
           <div className="absolute -right-20 top-10 h-[420px] w-[420px] rounded-full bg-amber/20 blur-3xl" />
@@ -255,7 +256,7 @@ export default async function HomePage() {
                   className={`group relative overflow-hidden rounded-[24px] bg-ink ${big ? "sm:row-span-2" : ""} ${wide ? "lg:col-span-2" : ""}`}
                 >
                   {img ? (
-                    <img src={img} alt={c.name} className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-80" />
+                    <img src={imgUrl(img, 640)} srcSet={imgSrcSet(img, 828, 384)} sizes="(min-width:1024px) 25vw, 50vw" alt={c.name} className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-80" />
                   ) : (
                     <span className="absolute -right-4 -top-8 select-none text-[180px] font-extrabold leading-none tracking-tighter text-white/5">
                       {c.name.charAt(0)}
@@ -408,6 +409,38 @@ export default async function HomePage() {
           </div>
         </section>
       )}
+
+      {/* ---------- LOCAL SEO ---------- */}
+      <section className="mx-auto max-w-7xl pt-24">
+        <Reveal>
+          <div className="rounded-[28px] border border-black/5 bg-white p-7 sm:p-10">
+            <h2 className="font-display text-2xl font-bold sm:text-3xl">Men&apos;s clothing store in Sialkot</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-neutral-600">
+              Quality Wear is a menswear store at Islamabad Chowk, opposite Sialkot Sweets, on Circular Road, Sialkot, open every day from
+              11am to 11pm. Shop hoodies, sweatshirts, shirts, jeans, trousers, tracksuits and winter mufflers in store, or order online
+              with delivery to every city in Pakistan and easy 7-day exchanges.
+            </p>
+            {categories.some((c) => catImage[c.id]) && (
+              <div className="mt-6 flex flex-wrap gap-2">
+                {categories
+                  .filter((c) => catImage[c.id])
+                  .map((c) => (
+                    <Link
+                      key={c.id}
+                      href={`/shop?category=${c.slug}`}
+                      className="rounded-full border border-black/10 px-4 py-2 text-sm font-medium transition hover:border-ink"
+                    >
+                      {c.name} in Sialkot
+                    </Link>
+                  ))}
+                <Link href="/store" className="rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white transition hover:bg-black">
+                  Visit our store
+                </Link>
+              </div>
+            )}
+          </div>
+        </Reveal>
+      </section>
 
       {/* ---------- FAQ ---------- */}
       {faqs.length > 0 && (

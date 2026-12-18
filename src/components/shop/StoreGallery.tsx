@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import type { StoreMedia } from "@/lib/types";
 import Reveal from "@/components/ui/Reveal";
+import { imgSrcSet, imgUrl } from "@/lib/img";
 
 export default function StoreGallery({ media }: { media: StoreMedia[] }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -53,7 +54,7 @@ export default function StoreGallery({ media }: { media: StoreMedia[] }) {
                   </span>
                 </>
               ) : (
-                <img src={m.url} alt={m.caption ?? "Quality Wear store"} loading="lazy" className="w-full object-cover transition duration-700 group-hover:scale-105" />
+                <img src={imgUrl(m.url, 828)} srcSet={imgSrcSet(m.url, 1080, 384)} sizes="(min-width:1024px) 33vw, 50vw" alt={m.caption ?? "Quality Wear store"} loading="lazy" className="w-full object-cover transition duration-700 group-hover:scale-105" />
               )}
               {m.caption && (
                 <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-10 text-sm font-medium text-white opacity-0 transition group-hover:opacity-100">
@@ -112,7 +113,7 @@ export default function StoreGallery({ media }: { media: StoreMedia[] }) {
             {current.media_type === "video" ? (
               <video key={current.id} src={current.url} controls autoPlay playsInline className="max-h-[80vh] rounded-2xl" />
             ) : (
-              <img key={current.id} src={current.url} alt={current.caption ?? ""} className="animate-fade-in max-h-[80vh] rounded-2xl object-contain" />
+              <img key={current.id} src={imgUrl(current.url, 1920)} alt={current.caption ?? ""} className="animate-fade-in max-h-[80vh] rounded-2xl object-contain" />
             )}
             {current.caption && <figcaption className="mt-3 text-center text-sm text-white/80">{current.caption}</figcaption>}
           </figure>

@@ -10,6 +10,7 @@ import Reveal from "@/components/ui/Reveal";
 import Eyebrow from "@/components/ui/Eyebrow";
 import StoreGallery from "@/components/shop/StoreGallery";
 import { WhatsAppIcon } from "@/components/shop/WhatsAppButton";
+import { imgSrcSet, imgUrl } from "@/lib/img";
 
 export const metadata: Metadata = {
   title: "Men's Clothing Store in Sialkot – Circular Road, Open 11am–11pm",
@@ -140,7 +141,7 @@ export default async function StorePage() {
               referrerPolicy="no-referrer-when-downgrade"
             />
           ) : (
-            heroImage && <img src={heroImage} alt="" className="h-80 w-full object-cover md:h-full" />
+            heroImage && <img src={imgUrl(heroImage, 1200)} srcSet={imgSrcSet(heroImage, 1200, 640)} sizes="(min-width:768px) 50vw, 100vw" alt="" className="h-80 w-full object-cover md:h-full" />
           )}
         </Reveal>
       </section>

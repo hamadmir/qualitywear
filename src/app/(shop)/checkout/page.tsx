@@ -9,6 +9,7 @@ import { trackBeginCheckout } from "@/lib/analytics";
 import { useCart } from "@/components/shop/CartProvider";
 import { createClient } from "@/lib/supabase/client";
 import { rs } from "@/lib/format";
+import { imgUrl } from "@/lib/img";
 
 const CITIES = [
   "Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar",
@@ -201,7 +202,7 @@ export default function CheckoutPage() {
             {items.map((i) => (
               <li key={i.variantId} className="flex gap-3 text-sm">
                 <div className="relative h-16 w-13 shrink-0 overflow-hidden rounded-xl bg-white/10">
-                  {i.image && <img src={i.image} alt="" className="h-full w-full object-cover" />}
+                  {i.image && <img src={imgUrl(i.image, 256)} alt="" className="h-full w-full object-cover" />}
                   <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-amber text-[10px] font-bold text-ink">
                     {i.quantity}
                   </span>

@@ -11,6 +11,7 @@ import SizeChart from "./SizeChart";
 import StockAlertForm from "./StockAlertForm";
 import Stars from "./Stars";
 import { trackAddToCart, trackViewItem } from "@/lib/analytics";
+import { imgSrcSet, imgUrl } from "@/lib/img";
 
 const SIZE_ORDER = ["XS", "S", "M", "L", "XL", "XXL", "XXXL", "3XL", "4XL"];
 function sizeRank(s: string) {
@@ -108,7 +109,7 @@ export default function ProductDetail({
                   i === active ? "border-ink" : "border-transparent opacity-60 hover:opacity-100"
                 }`}
               >
-                <img src={img.image_url} alt={`${product.name} – photo ${i + 1}`} className="h-full w-full object-cover" />
+                <img src={imgUrl(img.image_url, 256)} alt={`${product.name} – photo ${i + 1}`} className="h-full w-full object-cover" />
               </button>
             ))}
           </div>
@@ -125,7 +126,9 @@ export default function ProductDetail({
           {images[active] ? (
             <img
               key={images[active].id}
-              src={images[active].image_url}
+              src={imgUrl(images[active].image_url, 1200)}
+              srcSet={imgSrcSet(images[active].image_url, 1920, 640)}
+              sizes="(min-width:1024px) 50vw, 100vw"
               alt={product.name}
               className="animate-fade-in h-full w-full object-cover transition-transform duration-200"
               style={zoom ? { transform: "scale(1.8)", transformOrigin: `${zoom.x}% ${zoom.y}%` } : undefined}

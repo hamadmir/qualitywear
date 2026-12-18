@@ -14,6 +14,7 @@ import { LogoMark } from "@/components/Logo";
 import Stars from "./Stars";
 import { getPushSubscription, pushSupported } from "@/lib/push";
 import { trackPurchase } from "@/lib/analytics";
+import { imgUrl } from "@/lib/img";
 
 type ChatMessage = { id: string; sender: "customer" | "admin" | "system"; body: string; has_attachment: boolean; created_at: string };
 type ChatOrder = {
@@ -456,7 +457,7 @@ export default function OrderChat({
               {order.items.map((it, i) => (
                 <li key={i} className="flex items-center gap-3 text-sm">
                   <div className="h-14 w-11 shrink-0 overflow-hidden rounded-lg bg-sand">
-                    {it.image_url && <img src={it.image_url} alt="" className="h-full w-full object-cover" />}
+                    {it.image_url && <img src={imgUrl(it.image_url, 256)} alt="" className="h-full w-full object-cover" />}
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-medium">{it.product_name}</p>

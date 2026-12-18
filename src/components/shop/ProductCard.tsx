@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { discountPercent, effectivePrice, rs, sortedImages, totalStock } from "@/lib/format";
+import { imgSrcSet, imgUrl } from "@/lib/img";
 
 export default function ProductCard({ product }: { product: Product }) {
   const imgs = sortedImages(product);
@@ -21,14 +22,18 @@ export default function ProductCard({ product }: { product: Product }) {
         {img ? (
           <>
             <img
-              src={img}
+              src={imgUrl(img, 640)}
+              srcSet={imgSrcSet(img, 828)}
+              sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
               alt={product.name}
               loading="lazy"
               className={`h-full w-full object-cover transition duration-500 ${hover ? "group-hover:opacity-0" : "group-hover:scale-105"}`}
             />
             {hover && (
               <img
-                src={hover}
+                src={imgUrl(hover, 640)}
+                srcSet={imgSrcSet(hover, 828)}
+                sizes="(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw"
                 alt=""
                 loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover opacity-0 transition duration-500 group-hover:opacity-100"

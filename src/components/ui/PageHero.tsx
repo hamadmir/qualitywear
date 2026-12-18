@@ -1,4 +1,5 @@
 import Eyebrow from "./Eyebrow";
+import { imgSrcSet, imgUrl } from "@/lib/img";
 
 /** Premium dark rounded header used at the top of inner pages. */
 export default function PageHero({
@@ -19,7 +20,7 @@ export default function PageHero({
   return (
     <section className="relative mx-auto -mt-[76px] max-w-7xl overflow-hidden rounded-[28px] bg-ink text-white">
       {image && (
-        <img src={image} alt="" className="animate-slow-zoom absolute inset-0 h-full w-full object-cover opacity-40" />
+        <img src={imgUrl(image, 1920)} srcSet={imgSrcSet(image, 1920, 640)} sizes="100vw" alt="" className="animate-slow-zoom absolute inset-0 h-full w-full object-cover opacity-40" />
       )}
       <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/60 to-black/20" />
       <div className="absolute -right-24 -top-24 h-96 w-96 rounded-full bg-amber/15 blur-3xl" />

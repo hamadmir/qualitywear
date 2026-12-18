@@ -8,6 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 import { formatDate, rs, STATUS_LABELS } from "@/lib/format";
 import type { OrderStatus } from "@/lib/types";
 import PageHero from "@/components/ui/PageHero";
+import { imgUrl } from "@/lib/img";
 
 type Tracked = {
   order_number: string;
@@ -133,7 +134,7 @@ export default function TrackPage() {
               {result.items.map((it, idx) => (
                 <li key={idx} className="flex items-center gap-3 text-sm">
                   <div className="h-16 w-13 shrink-0 overflow-hidden rounded-xl bg-sand">
-                    {it.image_url && <img src={it.image_url} alt="" className="h-full w-full object-cover" />}
+                    {it.image_url && <img src={imgUrl(it.image_url, 256)} alt="" className="h-full w-full object-cover" />}
                   </div>
                   <div className="flex-1">
                     <p className="font-semibold">{it.product_name}</p>

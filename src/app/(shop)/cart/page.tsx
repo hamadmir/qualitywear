@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Banknote, Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
 import { useCart } from "@/components/shop/CartProvider";
 import { rs } from "@/lib/format";
+import { imgUrl } from "@/lib/img";
 
 export default function CartPage() {
   const { items, ready, count, subtotal, deliveryCharge, total, setQuantity, remove, settings } = useCart();
@@ -69,7 +70,7 @@ export default function CartPage() {
           {items.map((item) => (
             <div key={item.variantId} className="animate-fade-up flex gap-4 rounded-[22px] border border-black/5 bg-white p-3">
               <Link href={`/product/${item.slug}`} className="h-32 w-24 shrink-0 overflow-hidden rounded-2xl bg-sand">
-                {item.image && <img src={item.image} alt={item.name} className="h-full w-full object-cover" />}
+                {item.image && <img src={imgUrl(item.image, 256)} alt={item.name} className="h-full w-full object-cover" />}
               </Link>
               <div className="flex flex-1 flex-col py-1 pr-2">
                 <div className="flex justify-between gap-3">

@@ -7,6 +7,7 @@ import RichText from "@/components/shop/RichText";
 import PageHero from "@/components/ui/PageHero";
 import Reveal from "@/components/ui/Reveal";
 import Eyebrow from "@/components/ui/Eyebrow";
+import { imgSrcSet, imgUrl } from "@/lib/img";
 
 export const metadata: Metadata = {
   title: "About Us – Menswear from Sialkot",
@@ -56,7 +57,7 @@ export default async function AboutPage() {
           </h2>
           {photos[1] && (
             <div className="mt-8 hidden aspect-[4/3] overflow-hidden rounded-[24px] lg:block">
-              <img src={photos[1]} alt="Inside Quality Wear" className="h-full w-full object-cover" />
+              <img src={imgUrl(photos[1], 1080)} srcSet={imgSrcSet(photos[1], 1200, 640)} sizes="(min-width:1024px) 50vw, 100vw" alt="Inside Quality Wear" className="h-full w-full object-cover" />
             </div>
           )}
         </Reveal>
