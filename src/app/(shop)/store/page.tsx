@@ -12,8 +12,8 @@ import StoreGallery from "@/components/shop/StoreGallery";
 import { WhatsAppIcon } from "@/components/shop/WhatsAppButton";
 
 export const metadata: Metadata = {
-  title: "Our Store in Sialkot – Photos & Directions",
-  description: "See inside the Quality Wear menswear store at Islamabad Chowk, Circular Road, Sialkot. Photos, videos, timings and directions.",
+  title: "Men's Clothing Store in Sialkot – Circular Road, Open 11am–11pm",
+  description: "Visit Quality Wear, a men's clothing store at Islamabad Chowk, opposite Sialkot Sweets, Circular Road, Sialkot. Open daily 11am–11pm. Photos, timings and directions.",
   alternates: { canonical: "/store" },
 };
 

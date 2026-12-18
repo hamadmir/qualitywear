@@ -10,11 +10,18 @@ import Reveal from "@/components/ui/Reveal";
 
 type SearchParams = Promise<{ tag?: string }>;
 
+const MIN_TAG_POSTS = 3;
+
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
   const { tag } = await searchParams;
   if (tag) {
     const label = tag.replace(/-/g, " ");
+    // Tag pages with only a few articles are thin: keep them out of Google, but let it follow the links.
+    const supabase = await createClient();
+    const { data } = await supabase.from("blog_posts").select("tags").eq("is_published", true);
+    const count = (data ?? []).filter((p) => (p.tags ?? []).some((t: string) => tagSlug(t) === tag)).length;
     return {
+      ...(count < MIN_TAG_POSTS ? { robots: { index: false, follow: true } } : {}),
       title: `${label.replace(/\b\w/g, (c) => c.toUpperCase())} – Style Guides`,
       description: `Articles about ${label} from the Quality Wear Journal: fit guides, styling ideas and buying tips for men in Pakistan.`,
       alternates: { canonical: `/blog?tag=${tag}` },

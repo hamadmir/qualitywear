@@ -29,11 +29,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   (products ?? []).forEach((p) =>
     pages.push({ url: `${SITE_URL}/product/${p.slug}`, lastModified: p.updated_at, changeFrequency: "weekly", priority: 0.7 })
   );
-  const tags = new Set<string>();
+  const tags = new Map<string, number>();
   (posts ?? []).forEach((p) => {
     pages.push({ url: `${SITE_URL}/blog/${p.slug}`, lastModified: p.updated_at, changeFrequency: "monthly", priority: 0.7 });
-    (p.tags ?? []).forEach((t: string) => tags.add(tagSlug(t)));
+    new Set<string>((p.tags ?? []).map((t: string) => tagSlug(t))).forEach((t) => tags.set(t, (tags.get(t) ?? 0) + 1));
   });
-  tags.forEach((t) => pages.push({ url: `${SITE_URL}/blog?tag=${t}`, changeFrequency: "weekly", priority: 0.4 }));
+  // Only tag pages with 3+ articles are worth indexing (the rest are noindex).
+  tags.forEach((n, t) => { if (n >= 3) pages.push({ url: `${SITE_URL}/blog?tag=${t}`, changeFrequency: "weekly", priority: 0.4 }); });
   return pages;
 }
