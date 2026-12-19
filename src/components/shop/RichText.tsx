@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
  * Simple text formatting for blog posts and the About page:
  * blank line = new paragraph, "## " = heading, "### " = sub-heading,
  * "- " = bullet list, "1. " = numbered list, "> " = tip box,
- * **bold**, and [link text](/shop?category=jeans) for links.
+ * **bold**, [link text](/shop?category=jeans) for links, and tables:
+ * every line starts and ends with "|", the first line is the header, and an optional "|---|" line follows it.
  */
 
 export function headingId(text: string) {
@@ -82,6 +83,37 @@ export default function RichText({ text }: { text: string }) {
                 <li key={j}>{inline(l.replace(/^\d+\.\s/, ""), `${k}-${j}`)}</li>
               ))}
             </ol>
+          );
+        }
+        if (lines.length >= 2 && lines.every((l) => l.startsWith("|") && l.endsWith("|"))) {
+          const cells = (l: string) => l.slice(1, -1).split("|").map((c) => c.trim());
+          const rows = lines.filter((l) => !/^\|[\s:|-]+\|$/.test(l)).map(cells);
+          const [head, ...body] = rows;
+          return (
+            <div key={k} className="overflow-x-auto rounded-2xl border border-black/10">
+              <table className="w-full min-w-[420px] border-collapse text-left text-sm sm:text-base">
+                <thead className="bg-sand/60 text-ink">
+                  <tr>
+                    {head.map((c, j) => (
+                      <th key={j} scope="col" className="px-4 py-3 font-semibold">{inline(c, `${k}-h${j}`)}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {body.map((r, ri) => (
+                    <tr key={ri} className="border-t border-black/5">
+                      {r.map((c, j) =>
+                        j === 0 ? (
+                          <th key={j} scope="row" className="px-4 py-2.5 font-semibold text-ink">{inline(c, `${k}-${ri}-${j}`)}</th>
+                        ) : (
+                          <td key={j} className="px-4 py-2.5">{inline(c, `${k}-${ri}-${j}`)}</td>
+                        )
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           );
         }
         if (lines.every((l) => l.startsWith("> "))) {
