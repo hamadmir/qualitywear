@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import Link from "next/link";
 import { Ruler, X } from "lucide-react";
 
 /** Size chart text format: first line with "|" is the header, following "|" lines are rows, other lines are notes. */
@@ -78,9 +79,9 @@ export default function SizeChart({ chart, title }: { chart: string; title: stri
             )}
             <p className="mt-4 text-xs text-neutral-500">
               Between sizes? Message us on WhatsApp and we&apos;ll help you choose.{" "}
-              <a href="/blog/mens-size-chart-pakistan" className="font-medium text-brass underline underline-offset-4">
+              <Link href="/blog/mens-size-chart-pakistan" className="font-medium text-brass underline underline-offset-4">
                 How to measure yourself
-              </a>
+              </Link>
             </p>
           </div>
         </div>,
