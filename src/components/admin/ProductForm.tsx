@@ -3,9 +3,9 @@
 import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowLeftCircle, ArrowRightCircle, ImagePlus, Loader2, Plus, Trash2, X } from "lucide-react";
+import { ArrowLeft, ArrowLeftCircle, ArrowRightCircle, Film, ImagePlus, Loader2, Plus, Trash2, X } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
-import { deleteImages, uploadImage } from "@/lib/image-upload";
+import { deleteImages, deleteVideos, MAX_VIDEO_MB, MAX_VIDEOS, uploadImage, uploadVideo, VIDEO_TYPES } from "@/lib/image-upload";
 import { slugify } from "@/lib/format";
 import type { Category, Product } from "@/lib/types";
 
@@ -37,6 +37,7 @@ export default function ProductForm({ product, categories }: { product?: Product
   const router = useRouter();
   const isEdit = !!product;
   const fileInput = useRef<HTMLInputElement>(null);
+  const videoInput = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState(product?.name ?? "");
   const [slug, setSlug] = useState(product?.slug ?? "");
@@ -54,6 +55,14 @@ export default function ProductForm({ product, categories }: { product?: Product
       .map((i) => ({ key: i.id, id: i.id, url: i.image_url, storage_path: i.storage_path }))
   );
   const [removedImages, setRemovedImages] = useState<ImgItem[]>([]);
+
+  const [videos, setVideos] = useState<ImgItem[]>(
+    [...(product?.product_videos ?? [])]
+      .sort((a, b) => a.sort_order - b.sort_order)
+      .map((v) => ({ key: v.id, id: v.id, url: v.video_url, storage_path: v.storage_path }))
+  );
+  const [removedVideos, setRemovedVideos] = useState<ImgItem[]>([]);
+  const [videoError, setVideoError] = useState("");
 
   const [variants, setVariants] = useState<VariantRow[]>(
     (product?.product_variants ?? []).map((v) => ({
@@ -84,6 +93,38 @@ export default function ProductForm({ product, categories }: { product?: Product
       .map((file) => ({ key: uid(), url: URL.createObjectURL(file), file }));
     setImages((prev) => [...prev, ...next]);
     if (fileInput.current) fileInput.current.value = "";
+  }
+
+  function addVideos(files: FileList | null) {
+    if (!files) return;
+    setVideoError("");
+    const picked: ImgItem[] = [];
+    for (const file of Array.from(files)) {
+      if (!VIDEO_TYPES.includes(file.type)) {
+        setVideoError("Please choose an MP4, WebM or MOV video.");
+        continue;
+      }
+      if (file.size > MAX_VIDEO_MB * 1024 * 1024) {
+        setVideoError(`"${file.name}" is larger than ${MAX_VIDEO_MB} MB. Please use a shorter or compressed video.`);
+        continue;
+      }
+      picked.push({ key: uid(), url: URL.createObjectURL(file), file });
+    }
+    setVideos((prev) => {
+      const room = MAX_VIDEOS - prev.length;
+      if (picked.length > room) setVideoError(`A product can have at most ${MAX_VIDEOS} videos.`);
+      return [...prev, ...picked.slice(0, Math.max(0, room))];
+    });
+    if (videoInput.current) videoInput.current.value = "";
+  }
+
+  function removeVideo(key: string) {
+    setVideoError("");
+    setVideos((prev) => {
+      const v = prev.find((i) => i.key === key);
+      if (v?.id) setRemovedVideos((r) => [...r, v]);
+      return prev.filter((i) => i.key !== key);
+    });
   }
 
   function removeImage(key: string) {
@@ -232,6 +273,32 @@ export default function ProductForm({ product, categories }: { product?: Product
         }
       }
 
+      if (removedVideos.length) {
+        setStatus("Removing old videos…");
+        await supabase.from("product_videos").delete().in("id", removedVideos.map((v) => v.id!));
+        await deleteVideos(supabase, removedVideos.map((v) => v.storage_path));
+      }
+
+      let vn = 0;
+      const vTotal = videos.filter((v) => v.file).length;
+      for (let index = 0; index < videos.length; index++) {
+        const v = videos[index];
+        if (v.file) {
+          vn++;
+          setStatus(`Uploading video ${vn} of ${vTotal}… (this can take a minute)`);
+          const { path, url } = await uploadVideo(supabase, v.file, productId!);
+          const { error } = await supabase
+            .from("product_videos")
+            .insert({ product_id: productId, video_url: url, storage_path: path, sort_order: index });
+          if (error) {
+            await deleteVideos(supabase, [path]);
+            throw error;
+          }
+        } else if (v.id) {
+          await supabase.from("product_videos").update({ sort_order: index }).eq("id", v.id);
+        }
+      }
+
       router.push("/admin/products");
       router.refresh();
     } catch (err) {
@@ -261,6 +328,7 @@ export default function ProductForm({ product, categories }: { product?: Product
       return;
     }
     await deleteImages(supabase, product.product_images.map((i) => i.storage_path));
+    await deleteVideos(supabase, (product.product_videos ?? []).map((v) => v.storage_path));
     router.push("/admin/products");
     router.refresh();
   }
@@ -368,6 +436,52 @@ export default function ProductForm({ product, categories }: { product?: Product
               multiple
               className="hidden"
               onChange={(e) => addFiles(e.target.files)}
+            />
+          </section>
+
+          {/* Videos */}
+          <section className="card p-5">
+            <div className="flex items-center justify-between">
+              <h2 className="font-semibold">Videos</h2>
+              <span className="text-xs text-neutral-500">
+                Up to {MAX_VIDEOS} · MP4, WebM or MOV · max {MAX_VIDEO_MB} MB each
+              </span>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {videos.map((v, i) => (
+                <div key={v.key} className="relative aspect-[3/4] overflow-hidden rounded-md bg-ink">
+                  <video src={v.url} className="h-full w-full object-cover" muted playsInline controls preload="metadata" />
+                  <span className="absolute left-1 top-1 rounded bg-ink/80 px-1.5 py-0.5 text-[10px] font-bold text-white">VIDEO {i + 1}</span>
+                  <button
+                    type="button"
+                    onClick={() => removeVideo(v.key)}
+                    className="absolute right-1 top-1 rounded-full bg-white/90 p-1 text-red-600 shadow"
+                    aria-label="Remove video"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              ))}
+              {videos.length < MAX_VIDEOS && (
+                <button
+                  type="button"
+                  onClick={() => videoInput.current?.click()}
+                  className="flex aspect-[3/4] flex-col items-center justify-center gap-2 rounded-md border-2 border-dashed border-neutral-300 text-sm text-neutral-500 hover:border-ink hover:text-ink"
+                >
+                  <Film className="h-6 w-6" />
+                  Add video
+                </button>
+              )}
+            </div>
+            {videoError && <p className="mt-3 text-sm text-red-600">{videoError}</p>}
+            <p className="mt-3 text-xs text-neutral-500">Tip: short clips (10–30 seconds) filmed upright on a phone look best and load fastest.</p>
+            <input
+              ref={videoInput}
+              type="file"
+              accept="video/mp4,video/webm,video/quicktime"
+              multiple
+              className="hidden"
+              onChange={(e) => addVideos(e.target.files)}
             />
           </section>
 

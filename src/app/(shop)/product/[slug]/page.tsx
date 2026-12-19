@@ -177,6 +177,24 @@ export default async function ProductPage({ params }: { params: Params }) {
       ],
     },
   ];
+  // Product videos as VideoObject, so they can show in Google video results.
+  const thumb = mainImage(product);
+  if (thumb) {
+    [...(product.product_videos ?? [])]
+      .sort((x, y) => x.sort_order - y.sort_order)
+      .forEach((v, i) =>
+        jsonLd.push({
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: `${product.name} – video${(product.product_videos?.length ?? 0) > 1 ? ` ${i + 1}` : ""}`,
+          description: product.description?.replace(/\s+/g, " ").slice(0, 300) || `${product.name} at Quality Wear, Sialkot.`,
+          thumbnailUrl: [thumb],
+          uploadDate: v.created_at ?? product.created_at,
+          contentUrl: v.video_url,
+        })
+      );
+  }
+
   let related: Product[] = [];
   if (product.category_id) {
     const { data } = await supabase

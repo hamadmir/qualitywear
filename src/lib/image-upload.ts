@@ -44,3 +44,28 @@ export async function deleteImages(supabase: SupabaseClient, paths: (string | nu
   const clean = paths.filter((p): p is string => !!p);
   if (clean.length) await supabase.storage.from(BUCKET).remove(clean);
 }
+
+// ---------- Product videos ----------
+
+const VIDEO_BUCKET = "product-videos";
+export const MAX_VIDEO_MB = 50;
+export const MAX_VIDEOS = 2;
+export const VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
+
+export async function uploadVideo(supabase: SupabaseClient, file: File, folder: string) {
+  const ext = (file.name.split(".").pop() || "mp4").toLowerCase();
+  const path = `${folder}/${crypto.randomUUID()}.${ext}`;
+  const { error } = await supabase.storage.from(VIDEO_BUCKET).upload(path, file, {
+    contentType: file.type || "video/mp4",
+    cacheControl: "31536000",
+    upsert: false,
+  });
+  if (error) throw error;
+  const { data } = supabase.storage.from(VIDEO_BUCKET).getPublicUrl(path);
+  return { path, url: data.publicUrl };
+}
+
+export async function deleteVideos(supabase: SupabaseClient, paths: (string | null | undefined)[]) {
+  const clean = paths.filter((p): p is string => !!p);
+  if (clean.length) await supabase.storage.from(VIDEO_BUCKET).remove(clean);
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Banknote, Check, Minus, Plus, RefreshCcw, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
+import { ArrowUpRight, Banknote, Check, Minus, Play, Plus, RefreshCcw, ShieldCheck, ShoppingBag, Truck } from "lucide-react";
 import type { Product } from "@/lib/types";
 import { discountPercent, effectivePrice, rs, sortedImages, whatsappLink } from "@/lib/format";
 import { useCart } from "./CartProvider";
@@ -31,7 +31,15 @@ export default function ProductDetail({
   rating?: { avg: number; count: number };
 }) {
   const images = sortedImages(product);
+  const videos = [...(product.product_videos ?? [])].sort((a, b) => a.sort_order - b.sort_order);
+  // Gallery: pictures first, then videos.
+  const media = [
+    ...images.map((img) => ({ kind: "image" as const, id: img.id, url: img.image_url })),
+    ...videos.map((v) => ({ kind: "video" as const, id: v.id, url: v.video_url })),
+  ];
+  const poster = images[0]?.image_url;
   const [active, setActive] = useState(0);
+  const current = media[active];
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
   const { add } = useCart();
 
@@ -99,35 +107,63 @@ export default function ProductDetail({
     <div className="grid gap-8 lg:grid-cols-[1.1fr_1fr] lg:gap-12">
       {/* Gallery */}
       <div className="flex min-w-0 flex-col-reverse gap-3 sm:flex-row sm:items-start">
-        {images.length > 1 && (
+        {media.length > 1 && (
           <div className="flex gap-2 overflow-x-auto sm:w-20 sm:flex-col">
-            {images.map((img, i) => (
+            {media.map((m, i) => (
               <button
-                key={img.id}
+                key={m.id}
                 onClick={() => setActive(i)}
-                className={`aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-xl border-2 transition sm:w-full ${
+                aria-label={m.kind === "video" ? `Play video ${i - images.length + 1}` : `Show photo ${i + 1}`}
+                className={`relative aspect-[4/5] w-16 shrink-0 overflow-hidden rounded-xl border-2 bg-ink transition sm:w-full ${
                   i === active ? "border-ink" : "border-transparent opacity-60 hover:opacity-100"
                 }`}
               >
-                <img src={imgUrl(img.image_url, 256)} alt={`${product.name} – photo ${i + 1}`} className="h-full w-full object-cover" />
+                {m.kind === "image" ? (
+                  <img src={imgUrl(m.url, 256)} alt={`${product.name} – photo ${i + 1}`} className="h-full w-full object-cover" />
+                ) : (
+                  <>
+                    {poster && <img src={imgUrl(poster, 256)} alt="" className="h-full w-full object-cover opacity-60" />}
+                    <span className="absolute inset-0 flex items-center justify-center">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-ink shadow">
+                        <Play className="h-3.5 w-3.5 translate-x-px fill-current" />
+                      </span>
+                    </span>
+                  </>
+                )}
               </button>
             ))}
           </div>
         )}
         <div className="min-w-0 flex-1 self-start">
         <div
-          className="relative aspect-[4/5] w-full cursor-zoom-in overflow-hidden rounded-[24px] bg-sand"
+          className={`relative aspect-[4/5] w-full overflow-hidden rounded-[24px] ${current?.kind === "video" ? "bg-ink" : "cursor-zoom-in bg-sand"}`}
           onMouseMove={(e) => {
+            if (current?.kind !== "image") return;
             const r = e.currentTarget.getBoundingClientRect();
             setZoom({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
           }}
           onMouseLeave={() => setZoom(null)}
         >
-          {images[active] ? (
+          {current?.kind === "video" ? (
+            <video
+              key={current.id}
+              src={current.url}
+              poster={poster ? imgUrl(poster, 1200) : undefined}
+              className="animate-fade-in h-full w-full object-contain"
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+            >
+              Your browser can&apos;t play this video.
+            </video>
+          ) : current ? (
             <img
-              key={images[active].id}
-              src={imgUrl(images[active].image_url, 1200)}
-              srcSet={imgSrcSet(images[active].image_url, 1920, 640)}
+              key={current.id}
+              src={imgUrl(current.url, 1200)}
+              srcSet={imgSrcSet(current.url, 1920, 640)}
               sizes="(min-width:1024px) 50vw, 100vw"
               alt={product.name}
               className="animate-fade-in h-full w-full object-cover transition-transform duration-200"

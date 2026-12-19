@@ -20,6 +20,15 @@ export type ProductImage = {
   sort_order: number;
 };
 
+export type ProductVideo = {
+  id: string;
+  product_id: string;
+  video_url: string;
+  storage_path: string | null;
+  sort_order: number;
+  created_at?: string;
+};
+
 export type Variant = {
   id: string;
   product_id: string;
@@ -42,6 +51,7 @@ export type Product = {
   created_at: string;
   product_images: ProductImage[];
   product_variants: Variant[];
+  product_videos?: ProductVideo[];
   categories?: { name: string; slug: string; size_chart?: string | null } | null;
 };
 
@@ -135,7 +145,7 @@ export type Order = {
 };
 
 export const PRODUCT_SELECT =
-  "*, product_images(*), product_variants(*), categories(name, slug, size_chart)";
+  "*, product_images(*), product_variants(*), product_videos(*), categories(name, slug, size_chart)";
 
 export type StoreMedia = {
   id: string;
