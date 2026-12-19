@@ -77,7 +77,10 @@ export default function SizeChart({ chart, title }: { chart: string; title: stri
               </ul>
             )}
             <p className="mt-4 text-xs text-neutral-500">
-              Between sizes? Message us on WhatsApp and we&apos;ll help you choose.
+              Between sizes? Message us on WhatsApp and we&apos;ll help you choose.{" "}
+              <a href="/blog/mens-size-chart-pakistan" className="font-medium text-brass underline underline-offset-4">
+                How to measure yourself
+              </a>
             </p>
           </div>
         </div>,
